@@ -178,7 +178,7 @@ export class BookmarksService {
 			for (const id of toDeleteIds) {
 				if (flat) {
 					const note = notesById.get(id);
-					if (note) await this.app.vault.delete(note);
+					if (note) await this.app.fileManager.trashFile(note);
 					await this.deleteFolder(id, attachmentsFolder(this.settings.folder, id, "flat"), true);
 				} else {
 					const bookmarkFolderPath = `${this.settings.folder}/${id}`;

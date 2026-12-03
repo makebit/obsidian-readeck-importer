@@ -18,3 +18,8 @@ If your plugin does not need CSS, delete this file.
 .w-auto {
     width: auto;
 }
+
+.readeck-collections {
+    padding-left: 1rem;
+    padding-bottom: 0.5rem;
+}
