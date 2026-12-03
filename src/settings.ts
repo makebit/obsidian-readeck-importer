@@ -222,9 +222,7 @@ export class RDSettingTab extends PluginSettingTab {
 			.setName('Filter by collections')
 			.setDesc('Sync only bookmarks belonging to the selected collections. Leave all unchecked to sync everything.');
 
-		const collectionsContainer = containerEl.createDiv();
-		collectionsContainer.style.paddingLeft = '1rem';
-		collectionsContainer.style.paddingBottom = '0.5rem';
+		const collectionsContainer = containerEl.createDiv({ cls: 'readeck-collections' });
 
 		// Render checkboxes for already-known collections (e.g. after settings reload)
 		const renderCollectionToggles = async () => {
@@ -263,10 +261,10 @@ export class RDSettingTab extends PluginSettingTab {
 
 		collectionsSetting.addButton(btn => btn
 			.setButtonText('Refresh')
-			.onClick(renderCollectionToggles));
+			.onClick(() => void renderCollectionToggles()));
 
 		// Auto-load collections when the settings page opens
-		renderCollectionToggles();
+		void renderCollectionToggles();
 	}
 }
 
